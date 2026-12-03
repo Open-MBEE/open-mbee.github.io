@@ -1,6 +1,6 @@
 # OpenMBEE website (GitHub Pages)
 
-Static site, no framework or build tooling needed to host it.
+Static site, no framework or build tooling needed to host it. Editing and verification require Python 3.12 or newer (standard library only).
 
 ## Deploy
 1. Copy these files to the root of the Pages repo (for example `Open-MBEE/open-mbee.github.io`, branch `master`), or to a new repo.
@@ -8,19 +8,26 @@ Static site, no framework or build tooling needed to host it.
 3. Custom domain: add a `CNAME` file containing the hostname (the current site's CNAME file is 16 bytes, which matches `www.openmbee.org`; confirm before overwriting it) and set the domain in Pages settings.
 
 ## Edit
-- The menu and all page content live in `build.py`. After editing, run `python3 build.py` to regenerate the `.html` files (standard library only).
+- The menu and inner-page content live in `build.py`; the homepage lives in `home.py` and brand-page content in `brand.py`. After editing, run `python3 build.py` to regenerate the `.html` files (standard library only).
 - Styles: `css/style.css`. Menu behavior: `js/site.js`.
 
-## Still to add from the existing site
-- Real logo (`images/openmbee-logo.svg`) and favicon set: the new site uses a simple drawn wordmark and an inline favicon. Swap the `LOGO` / `FAVICON` constants in `build.py` when you have the files.
-- Menu items that point to the GitHub wiki (Publications, Sponsors, Contribute, Participate, Models & Cookbooks) are unchanged.
+## Website design system
+
+Preserve the existing OpenMBEE appearance using the [website design system](docs/design-system.md).
+The generated [component reference](design-system.html) shows the shared panels, organization cards, actions and resource links.
+Official brand rules come from [Open-MBEE/branding](https://github.com/Open-MBEE/branding); website styles and tokens live in `css/style.css`.
+
+Follow the [contributor guide](docs/contributing.md) for copyable page and component examples.
+Run `python3 build.py`, `python3 check.py`, and `git diff --check` after edits. The same offline checks run in GitHub Actions. To preview locally, run
+`python3 -m http.server 8000` and open `http://localhost:8000/design-system.html`.
+Check affected pages on narrow screens and with keyboard navigation before publishing.
 
 ## Brand guidelines page
 
 `brand.html` is an HTML conversion of the OpenMBEE brand guidelines PDF (content lives in `brand.py`).
 Logo artwork is in `brand/` (SVG extracted from the PDF's vector art, plus PNG exports and `openmbee-brand-assets.zip`).
-It appears under Community > Brand Guidelines. The ABeeZee typeface is loaded from Google Fonts on that page only;
-to self-host it, drop the font files into `fonts/` and replace `BRAND_FONT` in `build.py` with an `@font-face` rule.
+It appears under Community > Brand Guidelines. The ABeeZee typeface is loaded from Google Fonts across the site through `FONT_LINKS` in `build.py`.
+To self-host it, add the licensed font files and an `@font-face` rule, then update `FONT_LINKS`.
 
 ## Licensing
 

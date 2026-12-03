@@ -6,6 +6,7 @@ The menu is defined once and injected into every page, so nothing drifts.
 """
 from pathlib import Path
 from html import escape
+from components import organization_card, resource_card, panel
 
 ROOT = Path(__file__).parent
 WIKI = "https://github.com/Open-MBEE/open-mbee.github.io/wiki/"
@@ -279,55 +280,108 @@ PAGES = {
 <p><a class="btn primary" href="https://numfocus.org/donate-to-openmbee" target="_blank" rel="noopener">Donate to OpenMBEE</a></p>
 """, "OpenMBEE is an official NumFOCUS fiscally sponsored project."),
 
-    "partners.html": inner("Partners", """
-<p class="lead-dark">OpenMBEE works within a wider community of organizations and standards. These are the partners that matter most to us.</p>
-<div class="partners">
-  <article class="partner">
-    <span class="tag">Who we aspire to support</span>
-    <h2>INCOSE</h2>
-    <p>The International Council on Systems Engineering is the professional home of the systems engineering community. OpenMBEE aspires to support INCOSE and its members with open source tools, models and practices for model-based systems engineering and digital engineering.</p>
-    <p class="links"><a href="https://www.incose.org/" target="_blank" rel="noopener">incose.org &rarr;</a></p>
-  </article>
-  <article class="partner">
-    <span class="tag">A key standard we follow</span>
-    <h2>OMG</h2>
-    <p>The Object Management Group develops the SysML v2 and KerML standards, and the SysML v2 API Services Specification, that OpenMBEE&rsquo;s OpenSysML and Flexo MMS follow. OMG is among the key standards bodies we build on.</p>
-    <p class="links"><a href="https://www.omg.org/" target="_blank" rel="noopener">omg.org &rarr;</a></p>
-  </article>
-  <article class="partner">
-    <span class="tag">Our sponsor</span>
-    <h2>NumFOCUS</h2>
-    <p>NumFOCUS is the nonprofit open source foundation that sponsors OpenMBEE. Since 2020 OpenMBEE has been an official NumFOCUS Sponsored Project, which connects us to the NumFOCUS community and provides visibility and additional funding.</p>
-    <p class="links"><a href="https://numfocus.org/" target="_blank" rel="noopener">numfocus.org &rarr;</a> <a href="numfocus.html">OpenMBEE as a NumFOCUS project &rarr;</a></p>
-  </article>
+    "partners.html": inner("Partners", f"""
+<div class="partners-page">
+<p class="lead-dark">OpenMBEE&rsquo;s mission is to provide an open source community for INCOSE and other systems engineering communities, and for NumFOCUS and other Python communities that engage in systems engineering.</p>
+<div class="duo partner-mission">
+  {panel('Systems engineering communities', '<p>For INCOSE and other systems engineering communities: an open place to build and share tools, models and practices for model-based systems engineering and digital engineering.</p>', heading_level=2, featured=False)}
+  {panel('Python communities in systems engineering', '<p>For NumFOCUS and other Python communities that engage in systems engineering: an open place to connect scientific and engineering software with system models.</p>\n    <p class="links"><a href="https://github.com/Open-MBEE/sysmlv2-python-client" target="_blank" rel="noopener">SysML v2 Python client</a> <a href="https://github.com/Open-MBEE/airflow-provider-opensysml" target="_blank" rel="noopener">Airflow provider</a></p>', heading_level=2, featured=False)}
 </div>
-""", "OpenMBEE partners: INCOSE, OMG and NumFOCUS."),
 
-    "participate.html": inner("Participate", """
+<h2>Our community core</h2>
+<div class="partners">
+  {organization_card('INCOSE', 'Who we aspire to support', description='The International Council on Systems Engineering is the professional home of the systems engineering community. OpenMBEE aspires to support INCOSE and its members with open source tools, models and practices for model-based systems engineering and digital engineering.', body_html='<ul><li>The <a href="https://workshops.openmbee.org" target="_blank" rel="noopener">OpenMBEE Workshop 2027</a> (February 3&ndash;5, 2027) takes place at INCOSE IW 2027 and at Caltech.</li><li>The Thirty Meter Telescope SysML model was built with an extension of INCOSE&rsquo;s Object-Oriented Systems Engineering Method (OOSEM).</li></ul>\n    <p class="links"><a href="https://www.incose.org/" target="_blank" rel="noopener">incose.org &rarr;</a></p>\n    <div class="partner-related">\n    <h4>Other systems engineering communities</h4>\n    <ul>\n      <li><a href="https://ieeesystemscouncil.org/" target="_blank" rel="noopener">IEEE Systems Council</a>: supports systems engineering and systems thinking across IEEE member societies, including the Systems, Man, and Cybernetics Society.</li>\n      <li><a href="https://ndia.org/divisions/systems-engineering" target="_blank" rel="noopener">NDIA Systems Engineering Division</a>: government and industry exchange on systems engineering for defense.</li>\n      <li><a href="https://www.isss.org/" target="_blank" rel="noopener">International Society for the Systems Sciences (ISSS)</a>: a community for systems theory, science and practice.</li>\n    </ul>\n    </div>', heading_level=3)}
+  {organization_card('NumFOCUS', 'Our sponsor', description='NumFOCUS is the nonprofit open source foundation that sponsors OpenMBEE. Since 2020 OpenMBEE has been an official NumFOCUS Sponsored Project, which connects us to the NumFOCUS community and provides visibility and additional funding.', body_html='<ul><li>As a fiscally sponsored project, OpenMBEE receives financial administration, operational and legal support.</li><li><a href="https://numfocus.org/donate-to-openmbee" target="_blank" rel="noopener">Donate to OpenMBEE</a></li></ul>\n    <p class="links"><a href="https://numfocus.org/" target="_blank" rel="noopener">numfocus.org &rarr;</a> <a href="numfocus.html">OpenMBEE as a NumFOCUS project &rarr;</a></p>', heading_level=3)}
+  {organization_card('OMG', 'A key standard we follow', website='https://www.omg.org/', link_text='omg.org', description='The Object Management Group develops the SysML v2 and KerML standards, and the SysML v2 API Services Specification, that OpenMBEE’s OpenSysML and Flexo MMS follow. OMG is among the key standards bodies we build on.', heading_level=3)}
+</div>
+
+<h2>Sponsors, contributors and research partners</h2>
+<p>OpenMBEE is a community of engineering practitioners and software developers. Industry, research and academic organizations are welcome to take part.</p>
+<h3>Industry sponsors</h3>
+<div class="sponsors">
+  {organization_card('Dynamical Systems Group', 'Industry sponsor', website='https://www.dynamicalsystemsgroup.com/', link_text='Visit Dynamical Systems Group', description='Industry sponsor of OpenMBEE.', heading_level=4, metadata=True)}
+  {organization_card('Planetary Utilities', 'Hosted services', website='https://planetaryutilities.com', link_text='Visit Planetary Utilities', description='Free hosted Flexo MMS and SysML v2 Web Modeler services for OpenMBEE members.', heading_level=4)}
+</div>
+<div class="duo">
+  {panel('Industry contributors', '<p>Listings to come. To be listed, contact openmbee (at) openmbee.org.</p>', heading_level=3, featured=False)}
+  {panel('Academic and research partners', '<h4><a href="https://sercuarc.org/" target="_blank" rel="noopener">Systems Engineering Research Center (SERC)</a></h4>\n    <p>A U.S. Department of Defense university-affiliated research center, led by Stevens Institute of Technology with a network of universities.</p>', heading_level=3, featured=False)}
+</div>
+<p class="links after"><a href="participate.html">Participate &rarr;</a> <a href="https://github.com/Open-MBEE" target="_blank" rel="noopener">Contribute on GitHub &rarr;</a> <a href="sponsors.html">Become a sponsor &rarr;</a></p>
+
+<h2>Known applications on projects</h2>
+<ul>
+  <li><strong>JPL flight projects:</strong> MMS, View Editor and the MDKs have been used on Mars 2020, Europa Clipper, Europa Lander, Mars Sample Return and the Asteroid Redirect Retrieval Mission.</li>
+  <li><strong>Thirty Meter Telescope:</strong> engineering documentation created from executable SysML models.</li>
+  <li><strong>European Southern Observatory:</strong> COMODO has been used for control systems of the Very Large Telescope, its interferometer and the Extremely Large Telescope (ELT). ESO instrumentation model libraries have been used on the ELT.</li>
+  <li><strong>NAVAIR surrogate pilot:</strong> the Systems Engineering Research Center (SERC) used MMS, View Editor and the MDKs for sign-off of documents.</li>
+</ul>
+<p><a href="impacts.html">More on impacts &rarr;</a></p>
+
+<h2>Academic and commercial applications</h2>
+<p>Use reported in community material from 2021 and 2022. It is a record of that time, not a statement of current use or endorsement.</p>
+<div class="duo">
+  {panel('Commercial', '<ul><li>Boeing: production use, including MBSE for commercial aircraft</li><li>Lockheed Martin: production use</li><li>Ford: pilot use</li></ul>', heading_level=3, featured=False)}
+  {panel('Academic and research', '<ul><li>Georgia Tech: research and education</li><li>Stevens Institute of Technology and SERC: research and education</li></ul>', heading_level=3, featured=False)}
+</div>
+
+<h2>Open standards</h2>
+<ul>
+  <li><strong><a href="https://www.omg.org/" target="_blank" rel="noopener">OMG</a>:</strong> SysML v2, KerML and the SysML v2 API Services Specification, followed by OpenSysML and Flexo MMS.</li>
+  <li><strong><a href="https://www.w3.org/" target="_blank" rel="noopener">W3C</a>:</strong> Flexo MMS stores models as RDF graphs and provides SPARQL and Graph Store Protocol endpoints.</li>
+  <li><strong><a href="https://open-services.net/" target="_blank" rel="noopener">OSLC</a>:</strong> an OASIS Open Project whose lifecycle integration specifications build on W3C linked data. It includes a SysML v2 domain specification for linking system models with other lifecycle data.</li>
+</ul>
+</div>
+""", "OpenMBEE communities, industry sponsors, research partners and open standards.", wide=True),
+
+    "design-system.html": inner("Website design system", f"""
+<p class="lead-dark">The shared foundations and components used across the OpenMBEE website.</p>
+<p>Brand artwork and usage rules: <a href="brand.html">OpenMBEE brand guidelines</a>. Implementation guidance: <a href="docs/design-system.md">website design system documentation</a>.</p>
+<p><a href="docs/contributing.md">Contributor examples and verification commands</a></p>
+<h2>Typography and content</h2>
+<p class="tag">ABeeZee Regular</p>
+<h3>Section heading</h3>
+<p>Use a clear heading hierarchy and short paragraphs. <a href="partners.html">Inline links</a> stay visibly underlined in body copy.</p>
+<h2>Panels</h2>
+<div class="duo">
+  {panel('Standard panel', '<p>Group related information using the shared border, radius and padding.</p>', heading_level=3, featured=False)}
+  {panel('Featured panel', '<p>Use the cyan border treatment sparingly for a primary resource.</p>', heading_level=3, featured=True)}
+</div>
+<h2>Organization cards</h2>
+<div class="sponsors">
+  {organization_card('Dynamical Systems Group', 'Industry sponsor', website='https://www.dynamicalsystemsgroup.com/', link_text='Visit Dynamical Systems Group', description='Industry sponsor of OpenMBEE.', heading_level=3)}
+  {organization_card('Organization card pattern', 'Research partner', description='Use a relationship label, organization name, short description and descriptive link.', heading_level=3)}
+</div>
+<h2>Actions</h2>
+<div class="join panel"><div class="cta"><a class="btn primary" href="participate.html">Participate</a><a class="btn ghost" href="partners.html">View partners</a></div></div>
+<h2>Resource links</h2>
+<div class="resources">{resource_card('Brand guidelines', 'Official colors, typography and logo usage.', 'brand.html', 'View guidelines')}{resource_card('Partners', 'A content page using the shared organization patterns.', 'partners.html', 'View partners')}</div>
+""", "OpenMBEE website design system: shared typography, panels, organization cards and actions.", wide=True),
+
+    "participate.html": inner("Participate", f"""
 <p class="lead-dark">OpenMBEE is an open community, and anyone is welcome to join in. Here is where to talk with us, find the tools, and get your hands on the code.</p>
 <h2>General community resources</h2>
 <div class="resources">
-  <a class="res" href="https://groups.google.com/u/2/a/openmbee.org/g/community" target="_blank" rel="noopener"><h3>Google Group</h3><p>The community discussion list for announcements and questions.</p><span class="res-go">Join the list &rarr;</span></a>
-  <a class="res" href="https://join.slack.com/t/openmbee/shared_invite/zt-32hx8t2yp-ffifkzTCY0EvelMtM~A48g" target="_blank" rel="noopener"><h3>Slack</h3><p>Real-time chat with the OpenMBEE community.</p><span class="res-go">Join Slack &rarr;</span></a>
-  <a class="res" href="https://calendar.google.com/calendar/u/0?cid=Y19iMTMzNzdmMmU4Nzg2OWVhZTk0NjEyMzZkZmEyNmFkNDkwYWNjNWQ3MjE2ZjQ0ZWQ4ZWMzYzRkNzJlNTA5YmI1QGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20" target="_blank" rel="noopener"><h3>Community calendar</h3><p>Meetings and community events.</p><span class="res-go">View calendar &rarr;</span></a>
-  <a class="res" href="https://drive.google.com/drive/folders/1-0gZYOUMf-ht56co9OumzvWxhS2C90rC" target="_blank" rel="noopener"><h3>Google Drive</h3><p>Shared community files.</p><span class="res-go">Open folder &rarr;</span></a>
-  <a class="res" href="https://www.youtube.com/channel/UCC4Ucy6P86ozz3pT01H7fmA" target="_blank" rel="noopener"><h3>YouTube</h3><p>The OpenMBEE video channel.</p><span class="res-go">Watch &rarr;</span></a>
+  {resource_card('Google Group', 'The community discussion list for announcements and questions.', 'https://groups.google.com/u/2/a/openmbee.org/g/community', 'Join the list')}
+  {resource_card('Slack', 'Real-time chat with the OpenMBEE community.', 'https://join.slack.com/t/openmbee/shared_invite/zt-32hx8t2yp-ffifkzTCY0EvelMtM~A48g', 'Join Slack')}
+  {resource_card('Community calendar', 'Meetings and community events.', 'https://calendar.google.com/calendar/u/0?cid=Y19iMTMzNzdmMmU4Nzg2OWVhZTk0NjEyMzZkZmEyNmFkNDkwYWNjNWQ3MjE2ZjQ0ZWQ4ZWMzYzRkNzJlNTA5YmI1QGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20', 'View calendar')}
+  {resource_card('Google Drive', 'Shared community files.', 'https://drive.google.com/drive/folders/1-0gZYOUMf-ht56co9OumzvWxhS2C90rC', 'Open folder')}
+  {resource_card('YouTube', 'The OpenMBEE video channel.', 'https://www.youtube.com/channel/UCC4Ucy6P86ozz3pT01H7fmA', 'Watch')}
 </div>
 <h2>SysML developer resources</h2>
 <p>OpenSysML is the SysML v2 focused part of the community. See the <a href="https://github.com/Open-MBEE/opensysml.github.io/wiki/OpenSysML-Wiki" target="_blank" rel="noopener">OpenSysML Wiki</a> for more.</p>
 <div class="resources">
-  <a class="res" href="https://groups.google.com/u/2/a/openmbee.org/g/opensysml" target="_blank" rel="noopener"><h3>OpenSysML Google Group</h3><p>Discussion list for OpenSysML and SysML v2 development.</p><span class="res-go">Join the list &rarr;</span></a>
-  <a class="res" href="https://join.slack.com/t/openmbee/shared_invite/zt-32hx8t2yp-ffifkzTCY0EvelMtM~A48g" target="_blank" rel="noopener"><h3>Slack</h3><p>OpenSysML shares the OpenMBEE Slack workspace.</p><span class="res-go">Join Slack &rarr;</span></a>
-  <a class="res" href="https://sysml-public.starforge.app/" target="_blank" rel="noopener"><h3>Starforge SysML v2 Web Modeler</h3><p>A public instance of the SysML v2 Web Modeler to try.</p><span class="res-go">Try it &rarr;</span></a>
-  <a class="res" href="https://experimental.starforge.app/" target="_blank" rel="noopener"><h3>Starforge Flexo MMS instance</h3><p>An experimental Flexo MMS instance.</p><span class="res-go">Explore &rarr;</span></a>
+  {resource_card('OpenSysML Google Group', 'Discussion list for OpenSysML and SysML v2 development.', 'https://groups.google.com/u/2/a/openmbee.org/g/opensysml', 'Join the list')}
+  {resource_card('Slack', 'OpenSysML shares the OpenMBEE Slack workspace.', 'https://join.slack.com/t/openmbee/shared_invite/zt-32hx8t2yp-ffifkzTCY0EvelMtM~A48g', 'Join Slack')}
+  {resource_card('Starforge SysML v2 Web Modeler', 'A public instance of the SysML v2 Web Modeler to try.', 'https://sysml-public.starforge.app/', 'Try it')}
+  {resource_card('Starforge Flexo MMS instance', 'An experimental Flexo MMS instance.', 'https://experimental.starforge.app/', 'Explore')}
 </div>
 <p><strong>Syside development licenses</strong> are offered to OpenMBEE members. See the <a href="https://github.com/Open-MBEE/open-mbee.github.io/wiki/OpenMBEE-Sponsors" target="_blank" rel="noopener">OpenMBEE Sponsors</a> page or contact openmbee (at) openmbee.org.</p>
 <h2>Software developer resources</h2>
 <div class="resources">
-  <a class="res" href="https://github.com/Open-MBEE" target="_blank" rel="noopener"><h3>GitHub</h3><p>All OpenMBEE source code.</p><span class="res-go">Browse the code &rarr;</span></a>
-  <a class="res" href="https://search.maven.org/search?q=OpenMBEE" target="_blank" rel="noopener"><h3>Maven Central</h3><p>Published Java artifacts.</p><span class="res-go">Search artifacts &rarr;</span></a>
-  <a class="res" href="https://hub.docker.com/u/openmbee" target="_blank" rel="noopener"><h3>Docker Hub</h3><p>Container images for OpenMBEE services.</p><span class="res-go">View images &rarr;</span></a>
-  <a class="res" href="https://github.com/Open-MBEE/open-mbee.github.io/wiki/OpenMBEE-documentation" target="_blank" rel="noopener"><h3>User guides</h3><p>OpenMBEE documentation.</p><span class="res-go">Read the guides &rarr;</span></a>
+  {resource_card('GitHub', 'All OpenMBEE source code.', 'https://github.com/Open-MBEE', 'Browse the code')}
+  {resource_card('Maven Central', 'Published Java artifacts.', 'https://search.maven.org/search?q=OpenMBEE', 'Search artifacts')}
+  {resource_card('Docker Hub', 'Container images for OpenMBEE services.', 'https://hub.docker.com/u/openmbee', 'View images')}
+  {resource_card('User guides', 'OpenMBEE documentation.', 'https://github.com/Open-MBEE/open-mbee.github.io/wiki/OpenMBEE-documentation', 'Read the guides')}
 </div>
 <h2>Related organizations</h2>
 <p><a href="https://numfocus.org/project/openmbee" target="_blank" rel="noopener">NumFOCUS</a> &middot;
@@ -336,22 +390,12 @@ PAGES = {
 <a href="partners.html">All partners</a></p>
 """, "How to participate in OpenMBEE and OpenSysML: community channels, SysML developer resources and software developer resources.", wide=True),
 
-    "sponsors.html": inner("Sponsors", """
+    "sponsors.html": inner("Sponsors", f"""
 <p class="lead-dark">OpenMBEE is a <a href="numfocus.html">NumFOCUS Sponsored Project</a> that supports model-based engineering through community-developed software, standards-based infrastructure and reusable engineering methods.</p>
 <p>Commercial sponsors fund open source development, maintenance, documentation and community growth through sponsorship agreements, while the core project stays open and accessible. Thank you to the sponsors who help sustain OpenMBEE.</p>
 <div class="sponsors">
-  <article class="partner">
-    <span class="tag">SysML v2 development licenses</span>
-    <h2>Sensmetry / Syside</h2>
-    <p>Provides SysML v2 development licenses to OpenMBEE members, on the condition that the resulting artifacts, such as code and models, are contributed to OpenMBEE under the Apache 2.0 license.</p>
-    <p class="links"><a href="https://sensmetry.com/syside/" target="_blank" rel="noopener">Visit Syside &rarr;</a></p>
-  </article>
-  <article class="partner">
-    <span class="tag">Hosted services</span>
-    <h2>Planetary Utilities</h2>
-    <p>Hosts free Flexo MMS and SysML v2 Web Modeler services on its infrastructure for OpenMBEE members. See the <a href="participate.html">Participate</a> page for the available resources.</p>
-    <p class="links"><a href="https://planetaryutilities.com" target="_blank" rel="noopener">Visit Planetary Utilities &rarr;</a></p>
-  </article>
+  {organization_card('Sensmetry / Syside', 'SysML v2 development licenses', website='https://sensmetry.com/syside/', link_text='Visit Syside', description='Provides SysML v2 development licenses to OpenMBEE members, on the condition that the resulting artifacts, such as code and models, are contributed to OpenMBEE under the Apache 2.0 license.', heading_level=2)}
+  {organization_card('Planetary Utilities', 'Hosted services', website='https://planetaryutilities.com', link_text='Visit Planetary Utilities', body_html='<p>Hosts free Flexo MMS and SysML v2 Web Modeler services on its infrastructure for OpenMBEE members. See the <a href="participate.html">Participate</a> page for the available resources.</p>', heading_level=2)}
 </div>
 <h2>Become a sponsor</h2>
 <p>To discuss sponsoring OpenMBEE, contact openmbee (at) openmbee.org.</p>

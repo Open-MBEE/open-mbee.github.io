@@ -1,11 +1,18 @@
 :root{
-  --ink:#10052F; --ink-2:#2a1d5c; --text:#1d1740; --muted:#5d587a; --line:#e2e0ec;
-  --bg:#ffffff; --alt:#f3f2f8; --accent:#64DDFA; --accent-2:#64DDFA; --accent-ink:#0a6f8c;
-  --violet:#9d8cff; --radius:14px; --shadow:0 10px 30px rgba(16,5,47,.10);
+  /* Official brand values; see docs/design-system.md for source and usage. */
+  --brand-dark:#10052F; --brand-light:#64DDFA; --brand-grey:#D6D6D6; --brand-page:#E5E5E5;
+  /* Website spacing and layout values preserve the existing visual rhythm. */
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px;
+  --space-5:20px; --space-6:24px; --space-7:28px; --space-8:32px;
+  --space-10:40px; --space-12:48px; --space-16:64px; --space-21:84px;
+  --width-site:1180px; --width-reading:820px; --width-wide:1000px;
+  --space-grid:20px; --space-panel:30px; --space-card:26px;
+  --radius-control:10px; --radius:14px;
+  --ink:var(--brand-dark); --ink-2:#2a1d5c; --text:#1d1740; --muted:#5d587a; --line:#e2e0ec;
+  --bg:#ffffff; --alt:#f3f2f8; --accent:var(--brand-light); --accent-2:var(--brand-light); --accent-ink:#0a6f8c;
+  --violet:#9d8cff; --shadow:0 10px 30px rgba(16,5,47,.10);
   --font:"ABeeZee",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  /* OpenMBEE brand palette (from the brand guidelines) */
-  --brand-dark:#10052F; --brand-light:#64DDFA; --brand-grey:#D6D6D6; --brand-page:#E5E5E5;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
@@ -13,7 +20,7 @@ body{margin:0;font-family:var(--font);color:var(--text);background:var(--bg);lin
 img,svg{max-width:100%}
 a{color:var(--accent-ink)}
 a:hover{color:var(--ink)}
-.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.wrap{width:min(var(--width-site),100% - 40px);margin-inline:auto}
 .skip{position:absolute;left:-999px;top:0;background:#fff;color:#000;padding:8px 12px;z-index:100}
 .skip:focus{left:8px;top:8px}
 h1,h2,h3,h4{font-weight:400;line-height:1.15;color:var(--ink);margin:0 0 .5em;letter-spacing:-.02em}
@@ -114,13 +121,13 @@ code{font-family:var(--mono);font-size:.9em;background:var(--alt);padding:1px 6p
 pre code{background:none;padding:0;border-radius:0;font-size:inherit}
 
 /* blocks */
-.block{padding:84px 0}
+.block{padding:var(--space-21) 0}
 .block.alt{background:var(--alt)}
 .sub-lead{font-size:1.1rem;color:var(--muted);max-width:44em;margin-bottom:36px}
 .sub-lead.light{color:#c3bfe0}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .cards.three{grid-template-columns:repeat(3,1fr)}
-.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:0 1px 0 rgba(16,5,47,.02);transition:box-shadow .2s,transform .2s}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:var(--space-card);box-shadow:0 1px 0 rgba(16,5,47,.02);transition:box-shadow .2s,transform .2s}
 .card:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
 .card p{color:var(--muted);margin:0}
 .ico{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;font-size:1.25rem;background:linear-gradient(135deg,rgba(100,221,250,.18),rgba(157,140,255,.18));color:var(--ink);margin-bottom:14px}
@@ -132,8 +139,8 @@ pre code{background:none;padding:0;border-radius:0;font-size:inherit}
 .flow p{color:var(--muted);margin:0}
 .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-weight:400;font-size:.9rem;margin-bottom:12px}
 
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.panel{border:1px solid var(--line);border-radius:var(--radius);padding:30px;background:#fff}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-grid)}
+.panel{border:1px solid var(--line);border-radius:var(--radius);padding:var(--space-panel);background:#fff}
 .panel.feature{border-color:rgba(100,221,250,.5);box-shadow:0 0 0 4px rgba(100,221,250,.1)}
 .panel ul{padding-left:1.1em;color:var(--muted);margin:0 0 1em}
 .panel li{margin-bottom:.35em}
@@ -167,7 +174,7 @@ pre code{background:none;padding:0;border-radius:0;font-size:inherit}
 /* inner pages */
 .page-head{background:var(--ink);padding:48px 0 40px}
 .page-head h1{color:#fff;margin:0;font-size:clamp(2rem,4vw,2.8rem)}
-.prose{max-width:820px;padding:48px 0 84px;font-size:1.05rem}
+.prose{max-width:var(--width-reading);padding:var(--space-12) 0 var(--space-21);font-size:1.05rem}
 .prose h2{font-size:1.5rem;margin-top:1.6em}
 .prose ul{padding-left:1.2em}
 
@@ -357,7 +364,7 @@ nav a,nav button{white-space:nowrap}
 .banner-link:hover{color:#000}
 
 /* participate */
-.prose.wide{max-width:1000px}
+.prose.wide{max-width:var(--width-wide)}
 .resources{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:18px 0 8px}
 .res{display:block;border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;background:#fff;text-decoration:none;color:inherit;transition:box-shadow .2s,transform .2s,border-color .2s}
 .res:hover{box-shadow:var(--shadow);transform:translateY(-2px);border-color:var(--accent)}
@@ -374,3 +381,25 @@ nav a,nav button{white-space:nowrap}
 .sponsors{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:26px 0}
 .sponsors .partner:nth-child(2){border-left-color:var(--violet)}
 @media (max-width:760px){.sponsors{grid-template-columns:1fr}}
+
+/* Partners uses the same panels, sponsor cards and spacing as other inner pages. */
+.partners-page > h2{margin:48px 0 20px}
+.partners-page .partner-mission{margin:28px 0 40px}
+.partners-page .panel > :first-child{margin-top:0}
+.partners-page .panel > :last-child{margin-bottom:0}
+.partners-page .panel p,.partners-page .partner li{color:var(--muted)}
+.partners-page .partner h3,.partners-page .sponsors h4{font-size:1.6rem;margin:.3em 0 .4em}
+.partners-page .partner-related{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.partners-page .partner-related h4{font-size:1rem}
+.partners-page .links{display:flex;flex-wrap:wrap;gap:10px 20px}
+.partners-page .links a{margin-right:0}
+.partners-page li{margin-bottom:.5em}
+@media (max-width:620px){
+  .partners-page .panel,.partners-page .partner{padding:22px}
+}
+
+/* Shared component spacing must not depend on which page uses it. */
+.prose .panel > :first-child{margin-top:0}
+.prose .panel > :last-child{margin-bottom:0}
+:focus-visible{outline:3px solid var(--accent-ink);outline-offset:4px}
+.site-header :focus-visible,.site-footer :focus-visible,.dark-band :focus-visible{outline-color:var(--brand-light)}
