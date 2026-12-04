@@ -137,7 +137,7 @@ def make_home(WIKI):
   <div class="wrap">
     <p class="eyebrow dark">Pillar 3 · OpenSysML, language foundations</p>
     <div class="sysml-head"><img class="sysml-logo" src="img/sysmlv2-logo.png" alt="SysML v2" width="84" height="82"><h2>SysML v2: a central language for digital engineering.</h2></div>
-    <p class="sub-lead">OpenSysML is an open source implementation of SysML v2 and KerML, written in Go. It gives tools, services and engineers a shared, executable definition of system structure, behavior and requirements.</p>
+    <p class="sub-lead">OpenSysML provides two open-source implementations of SysML v2 and KerML that cross-check one another for correctness and spec compliance. Together, they give tools, services, and engineers a shared, executable definition of system structure, behavior, and requirements.</p>
     <div class="cards">
       <article class="card"><div class="ico">⌥</div><h3>Parser and libraries</h3><p>A parser based on the OMG grammars, with the OMG standard library and OpenSysML extension libraries.</p></article>
       <article class="card"><div class="ico">▶</div><h3>Executable runtime</h3><p>Instantiate parts, evaluate expressions with units, run actions and state machines, and check requirements.</p></article>
@@ -146,7 +146,7 @@ def make_home(WIKI):
       <article class="card"><div class="ico">❖</div><h3>Jupyter kernel</h3><p>Run SysML cells in notebooks alongside analysis and documentation.</p></article>
       <article class="card"><div class="ico">⇆</div><h3>Client libraries and service</h3><p>Clients for Go, Python, TypeScript, Java, Rust, Julia and MATLAB/Octave, plus a gRPC service.</p></article>
     </div>
-    <p class="links after"><a href="https://github.com/Open-MBEE/OpenSysML" target="_blank" rel="noopener">OpenSysML on GitHub →</a> <a href="https://runtime.opensysml.org" target="_blank" rel="noopener">Runtime documentation →</a> <a href="https://github.com/Open-MBEE/toaster" target="_blank" rel="noopener">Executable tutorial →</a> <a href="https://flexo-mms.openmbee.org" target="_blank" rel="noopener">Flexo MMS →</a></p>
+    <p class="links after"><a href="https://opensysml.org" target="_blank" rel="noopener">OpenSysML on GitHub →</a> <a href="https://github.com/Open-MBEE/toaster" target="_blank" rel="noopener">Executable tutorial →</a> <a href="https://flexo-mms.openmbee.org" target="_blank" rel="noopener">Flexo MMS →</a></p>
   </div>
 </section>
 
