@@ -184,6 +184,10 @@ pre code{background:none;padding:0;border-radius:0;font-size:inherit}
 .brand-head .eyebrow{color:var(--brand-light)}
 .brand-head h1{font-family:var(--abz);font-weight:400;font-size:clamp(2.2rem,5vw,3.4rem);color:#fff;margin:0 0 .3em}
 .brand-head .intro{color:#c9c3dc;font-size:1.1rem;max-width:40em;margin-bottom:28px}
+.brand-head .brand-assets-link{color:#c9c3dc}
+.brand-head .brand-assets-link a{color:var(--brand-light);text-decoration:underline;text-underline-offset:.2em}
+.brand-head .brand-assets-link a:hover{color:#fff}
+.brand-head .brand-assets-link a:focus-visible{outline:3px solid var(--brand-light);outline-offset:4px}
 .brand-nav{display:flex;flex-wrap:wrap;gap:4px 6px;list-style:none;margin:0;padding:0 0 16px;border-top:1px solid rgba(255,255,255,.18);padding-top:14px}
 .brand-nav a{display:inline-block;color:#fff;text-decoration:none;font-size:.92rem;padding:7px 12px;border-radius:99px}
 .brand-nav a:hover{background:rgba(255,255,255,.12);color:#fff}
