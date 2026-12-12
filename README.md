@@ -4,10 +4,10 @@ Static site, no framework or build tooling needed to host it. Editing and verifi
 
 ## Contribution workflow
 
-Use work branches targeting `develop`, then release through `develop` → `main`.
+Use work branches targeting `develop`, then release through `develop` → `master`.
 See [CONTRIBUTING.md](CONTRIBUTING.md) and the administrator
-[branch migration and protection setup](docs/branch-workflow.md). The current
-deployment uses `master` until that migration is completed.
+[branch protection setup](docs/branch-workflow.md). This repository retains
+`master` as its production branch and GitHub Pages source; no branch rename is needed.
 
 ## Deploy
 1. Copy these files to the root of the Pages repo (for example `Open-MBEE/open-mbee.github.io`, branch `master`), or to a new repo.

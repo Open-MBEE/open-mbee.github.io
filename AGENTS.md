@@ -1,7 +1,7 @@
 # Repository instructions
 
 - Read `CONTRIBUTING.md`, `docs/contributing.md`, and `docs/design-system.md` before editing.
-- Work branches target `develop`; only this repository's `develop` may target `main`.
+- Work branches target `develop`; only this repository's `develop` may target `master`.
   Never push directly to either long-lived branch or bypass required checks.
 - Keep changes focused and preserve unrelated working-tree changes.
 - Use Python 3.12+ and the standard library. Do not add dependencies without approval.
