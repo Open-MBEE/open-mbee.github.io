@@ -2,7 +2,7 @@ name: Website checks
 on:
   pull_request:
   push:
-    branches: [main, develop, master]
+    branches: [develop, master]
 permissions:
   contents: read
 jobs:
