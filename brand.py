@@ -82,7 +82,7 @@ def make_brand():
     <p class="eyebrow">Brand guidelines</p>
     <h1>OpenMBEE brand guidelines</h1>
     <p class="intro">How to use the OpenMBEE logo, icon, colours and typeface, with the logo files ready to download.</p>
-    <p>Looking for logos and branding assets? Visit the <a href="https://github.com/Open-MBEE/design-system-assets" target="_blank" rel="noopener">OpenMBEE Brand &amp; Design System</a>.</p>
+    <p class="brand-assets-link">Looking for logos and branding assets? Visit the <a href="https://github.com/Open-MBEE/design-system-assets" target="_blank" rel="noopener">OpenMBEE Brand &amp; Design System</a>.</p>
     <ul class="brand-nav" aria-label="On this page">
       <li><a href="#logo">Primary logo</a></li>
       <li><a href="#icon">Icon</a></li>
