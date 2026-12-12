@@ -2,6 +2,13 @@
 
 Static site, no framework or build tooling needed to host it. Editing and verification require Python 3.12 or newer (standard library only).
 
+## Contribution workflow
+
+Use work branches targeting `develop`, then release through `develop` → `main`.
+See [CONTRIBUTING.md](CONTRIBUTING.md) and the administrator
+[branch migration and protection setup](docs/branch-workflow.md). The current
+deployment uses `master` until that migration is completed.
+
 ## Deploy
 1. Copy these files to the root of the Pages repo (for example `Open-MBEE/open-mbee.github.io`, branch `master`), or to a new repo.
 2. Repo Settings → Pages → Deploy from a branch → select the branch and `/ (root)`.
