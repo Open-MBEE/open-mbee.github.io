@@ -42,6 +42,8 @@ NAV = [
         ("Code of Conduct", "code-of-conduct.html", False),
         ("Governance", "governance.html", False),
         ("Leadership", "leadership.html", False),
+        ("Awards", "awards.html", False),
+        ("Fellows", "fellows.html", False),
         ("Licenses", "licenses.html", False),
         ("Brand Guidelines", "brand.html", False),
         ("OpenSysML Brand", "opensysml-brand.html", False),
@@ -425,6 +427,55 @@ PAGES = {
 
     "licenses.html": inner("Licenses", LICENSES_HTML, "OpenMBEE license standard: Apache 2.0 for code, CC BY 4.0 for media and content, with recommended marking.", wide=True),
 }
+
+# Awards content uses the shared inner-page template and components.
+PAGES["awards.html"] = inner("Awards", f"""
+<p class="lead-dark">The OpenMBEE awards recognize the people who build and sustain our open source community for INCOSE and other systems engineering communities, and for NumFOCUS and other Python communities engaged in systems engineering.</p>
+<h2>Community recognition</h2>
+<h3>OpenMBEE Fellow</h3>
+<p>The community&rsquo;s highest recognition, for sustained and significant contributions to OpenMBEE and its mission. Fellow is a lifelong designation: once named, a Fellow keeps the title. Fellows are recognized in the independent <a href="fellows.html">OpenMBEE Fellows directory</a>.</p>
+<h3>OpenMBEE Pioneer</h3>
+<p>Recognizes people who opened new ground for OpenMBEE, whether through a foundational contribution, a new capability, or a new way of applying open source to digital engineering.</p>
+<h3>OpenMBEE Outstanding Contributor</h3>
+<p>Recognizes exceptional contributions to the community, such as code, MDKs, documentation, community support, workshops and applications of OpenMBEE.</p>
+<h2>How to nominate</h2>
+<p>Nomination details, including who may nominate, how to submit and the deadline, will be posted here. Questions can go to openmbee (at) openmbee.org.</p>
+<h2>Selection and recognition</h2>
+<p>Awards are presented in person at the OpenMBEE workshop. Follow the recipient pages below for announcements and the awards archive.</p>
+<h2>Recipients</h2>
+<div class="resources">
+{resource_card('2027 awardees', 'Recipients are pending announcement.', 'awards-2027.html', 'View 2027 awardees')}
+{resource_card('Past awardees', 'An archive of previous years is being prepared.', 'awards-history.html', 'View past awardees')}
+{resource_card('OpenMBEE Fellows', 'A lifelong designation, recognized independently of annual awards.', 'fellows.html', 'View Fellows')}
+</div>
+""", "OpenMBEE awards: Fellows, Pioneers and Outstanding Contributors.")
+
+PAGES["awards-2027.html"] = inner("2027 Awardees", """
+<p class="lead-dark">The 2027 OpenMBEE awardees will be announced here.</p>
+<h2>OpenMBEE Pioneer</h2>
+<p>To be announced.</p>
+<h2>OpenMBEE Outstanding Contributor</h2>
+<p>To be announced.</p>
+<h2>OpenMBEE Fellows</h2>
+<p>Fellow is a lifelong designation. Fellow announcements and the permanent directory will appear on the independent <a href="fellows.html">OpenMBEE Fellows page</a>.</p>
+<p class="links"><a href="awards.html">About the awards</a> &middot; <a href="awards-history.html">Past awardees</a></p>
+""", "2027 OpenMBEE awardees: recipients to be announced.")
+
+PAGES["awards-history.html"] = inner("Past Awardees", """
+<p class="lead-dark">This page will recognize OpenMBEE Pioneer and Outstanding Contributor recipients from previous years.</p>
+<h2>Awards archive</h2>
+<p>Past awardee records are being prepared and will be added here by year.</p>
+<p>For the permanent directory of lifelong Fellows, visit <a href="fellows.html">OpenMBEE Fellows</a>.</p>
+<p class="links"><a href="awards.html">About the awards</a> &middot; <a href="awards-2027.html">2027 awardees</a></p>
+""", "OpenMBEE past awardees: an archive of recipients by year is being prepared.")
+
+PAGES["fellows.html"] = inner("OpenMBEE Fellows", """
+<p class="lead-dark">OpenMBEE Fellow is the community&rsquo;s highest recognition, honoring sustained and significant contributions to OpenMBEE and its mission.</p>
+<p>Fellow is a lifelong designation. Once named, a Fellow keeps the title. This permanent directory is independent of the annual awards pages.</p>
+<h2>Fellows directory</h2>
+<p>Fellows will be listed here as they are announced.</p>
+<p class="links"><a href="awards.html">About OpenMBEE recognition</a> &middot; <a href="awards-2027.html">2027 awardees</a> &middot; <a href="awards-history.html">Past awardees</a></p>
+""", "OpenMBEE Fellows: lifelong recognition for sustained and significant contributions.")
 
 PAGES["index.html"] = page("Home", HOME,
     "OpenMBEE: an open source model hub (MMS), tool integrations (MDKs) and an open SysML v2 implementation (OpenSysML) for digital engineering.", "home")

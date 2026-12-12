@@ -38,3 +38,11 @@ The site states the OpenMBEE license preference: Apache 2.0 for code and CC BY 4
 `graphics.py` generates the OpenSysML badge, OpenSysML DocGen Language lockup and OpenMBEE 2027 Workshop badge
 (dark and light versions, SVG) into `brand/`; PNG exports come from `rsvg-convert -w 1400`. Lettering is outlined from Inter
 because ABeeZee was not available when they were drawn: point `FONT_DIR`/`FONTS` at ABeeZee and re-run for exact brand lettering.
+
+## Awards and Fellows
+
+Community navigation links to `awards.html` and the independent lifelong
+`fellows.html` directory. `awards-2027.html` holds pending 2027 announcements;
+`awards-history.html` is the past-year archive placeholder. Edit these pages in
+`build.py` and regenerate with `python3 build.py`. Add only verified recipient
+records; keep placeholders until announcements are approved.
