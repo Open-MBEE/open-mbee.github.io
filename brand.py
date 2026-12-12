@@ -82,6 +82,7 @@ def make_brand():
     <p class="eyebrow">Brand guidelines</p>
     <h1>OpenMBEE brand guidelines</h1>
     <p class="intro">How to use the OpenMBEE logo, icon, colours and typeface, with the logo files ready to download.</p>
+    <p class="brand-assets-link">Looking for logos and branding assets? Visit the <a href="https://github.com/Open-MBEE/design-system-assets" target="_blank" rel="noopener">OpenMBEE Brand &amp; Design System</a>.</p>
     <ul class="brand-nav" aria-label="On this page">
       <li><a href="#logo">Primary logo</a></li>
       <li><a href="#icon">Icon</a></li>
@@ -173,6 +174,7 @@ def make_brand():
   <section class="bsec" id="downloads">
     <h2>Downloads</h2>
     <p class="note">SVG files are vector and scale to any size. PNG files have transparent backgrounds.</p>
+    <p><a href="https://github.com/Open-MBEE/design-system-assets/blob/main/assets/logos/README.md" target="_blank" rel="noopener">Browse all brand assets and usage rules</a> in the shared repository.</p>
     <div class="assets">{assets}
     </div>
     <p class="dl" style="margin-top:20px"><a href="brand/openmbee-brand-assets.zip" download>Download all logo files (ZIP)</a></p>
