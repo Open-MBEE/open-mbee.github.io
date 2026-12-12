@@ -19,9 +19,20 @@ these files had maintain access, not admin access.
    has commits missing from `develop`, synchronize them through a PR into
    `develop`. Keep merge commits enabled and disable automatic deletion of head
    branches so release merges retain `develop`.
-3. Open a work PR to `develop` and confirm the `check` job runs. Open a release PR
-   from `develop` to `master` and confirm `check` and `branch-policy` run. The
-   latter uses trusted base-branch workflow code and never checks out PR code.
+3. Before testing, have an administrator verify that an applicable Actions event
+   policy explicitly allows `pull_request_target` for this repository's
+   `.github/workflows/branch-policy.yml` workflow. GitHub's default policy can
+   block that event in public repositories; inspect Settings → Actions → Policies
+   and any applicable organization policies. See [GitHub's event policy
+   documentation](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target#default-policy-for-pull_request_target).
+   Keep this exception scoped to the metadata-only workflow. It uses trusted
+   base-branch code, requests only read access, and never checks out or executes
+   PR code. Website checks continue to use `pull_request`.
+   Open a work PR to `develop` and confirm `check` passes. Open a release PR from
+   `develop` to `master` and confirm both `check` and `branch-policy` pass on the
+   current PR before importing the rulesets. If `branch-policy` is missing or
+   blocked, stop and resolve the event policy first; do not activate the required
+   check or remove it from the ruleset to work around the failure.
 4. An administrator imports `.github/rulesets/develop.json` and
    `.github/rulesets/master.json` in Settings → Rules → Rulesets, or creates them
    through the REST API below. Confirm both are active and have no bypass actors.
