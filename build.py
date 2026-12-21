@@ -55,6 +55,7 @@ NAV = [
     ("Events", None, [
         ("workshops.openmbee.org", "https://workshops.openmbee.org", True),
     ]),
+    ("Merch", "https://www.teepublic.com/user/phantomeris", None),
 ]
 
 FAVICON = "brand/favicon.svg"
