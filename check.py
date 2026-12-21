@@ -26,6 +26,9 @@ class PageCheck(HTMLParser):
             if attrs['id'] in self.ids:
                 raise ValueError(f'{self.path}: duplicate id {attrs["id"]}')
             self.ids.add(attrs['id'])
+        if tag == 'a' and attrs.get('href', '').startswith(('https://', 'http://', '//')):
+            if attrs.get('target') != '_blank' or 'noopener' not in attrs.get('rel', '').split():
+                raise ValueError(f'{self.path}: external link must open safely in a new tab: {attrs["href"]}')
         for key in ('href', 'src'):
             if attrs.get(key):
                 self.links.append(attrs[key])

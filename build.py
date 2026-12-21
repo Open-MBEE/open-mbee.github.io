@@ -42,6 +42,8 @@ NAV = [
         ("Code of Conduct", "code-of-conduct.html", False),
         ("Governance", "governance.html", False),
         ("Leadership", "leadership.html", False),
+        ("Awards", "awards.html", False),
+        ("Fellows", "fellows.html", False),
         ("Licenses", "licenses.html", False),
         ("Brand Guidelines", "brand.html", False),
         ("OpenSysML Brand", "opensysml-brand.html", False),
@@ -53,6 +55,7 @@ NAV = [
     ("Events", None, [
         ("workshops.openmbee.org", "https://workshops.openmbee.org", True),
     ]),
+    ("Merch", "https://www.teepublic.com/user/phantomeris", None),
 ]
 
 FAVICON = "brand/favicon.svg"
@@ -61,7 +64,7 @@ LOGO = '<img class="logo-img" src="brand/openmbee-logo-horizontal.svg" alt="Open
 
 
 def link(label, href, external=False):
-    ext = ' target="_blank" rel="noopener"' if external else ""
+    ext = ' target="_blank" rel="noopener"' if external or href.startswith(('https://', 'http://', '//')) else ""
     return f'<a href="{escape(href, quote=True)}"{ext}>{escape(label)}</a>'
 
 
@@ -69,8 +72,7 @@ def nav_html():
     items = []
     for label, href, children in NAV:
         if children is None:
-            ext = href.startswith("http")
-            items.append(f'<li>{link(label, href, False)}</li>' if not ext else f'<li>{link(label, href, False)}</li>')
+            items.append(f'<li>{link(label, href)}</li>')
             continue
         sub = []
         for c in children:
@@ -250,7 +252,7 @@ LICENSES_HTML = (
     '<p>Use an SPDX expression in package files such as <code>package.json</code>, <code>pom.xml</code> or <code>pyproject.toml</code>. '
     'Use <code>AND</code> because different parts of the repository fall under different licenses.</p>' + code(LIC_META) +
     '<h2>Attribution</h2>'
-    '<p>Please credit OpenMBEE and link to <a href="https://www.openmbee.org">openmbee.org</a> or the project repository when you reuse our work.</p>'
+    '<p>Please credit OpenMBEE and link to <a href="https://www.openmbee.org" target="_blank" rel="noopener">openmbee.org</a> or the project repository when you reuse our work.</p>'
     '<h2>Trademarks and third-party marks</h2>'
     '<p>These licenses do not cover the OpenMBEE name and logo (see the <a href="brand.html">brand guidelines</a>), nor third-party marks such as the SysML&reg; name and SysML v2 logo (Object Management Group) or the NumFOCUS logo.</p>'
 )
@@ -291,16 +293,16 @@ PAGES = {
 <h2>Our community core</h2>
 <div class="partners">
   {organization_card('INCOSE', 'Who we aspire to support', description='The International Council on Systems Engineering is the professional home of the systems engineering community. OpenMBEE aspires to support INCOSE and its members with open source tools, models and practices for model-based systems engineering and digital engineering.', body_html='<ul><li>The <a href="https://workshops.openmbee.org" target="_blank" rel="noopener">OpenMBEE Workshop 2027</a> (February 3&ndash;5, 2027) takes place at INCOSE IW 2027 and at Caltech.</li><li>The Thirty Meter Telescope SysML model was built with an extension of INCOSE&rsquo;s Object-Oriented Systems Engineering Method (OOSEM).</li></ul>\n    <p class="links"><a href="https://www.incose.org/" target="_blank" rel="noopener">incose.org &rarr;</a></p>\n    <div class="partner-related">\n    <h4>Other systems engineering communities</h4>\n    <ul>\n      <li><a href="https://ieeesystemscouncil.org/" target="_blank" rel="noopener">IEEE Systems Council</a>: supports systems engineering and systems thinking across IEEE member societies, including the Systems, Man, and Cybernetics Society.</li>\n      <li><a href="https://ndia.org/divisions/systems-engineering" target="_blank" rel="noopener">NDIA Systems Engineering Division</a>: government and industry exchange on systems engineering for defense.</li>\n      <li><a href="https://www.isss.org/" target="_blank" rel="noopener">International Society for the Systems Sciences (ISSS)</a>: a community for systems theory, science and practice.</li>\n    </ul>\n    </div>', heading_level=3)}
-  {organization_card('NumFOCUS', 'Our sponsor', description='NumFOCUS is the nonprofit open source foundation that sponsors OpenMBEE. Since 2020 OpenMBEE has been an official NumFOCUS Sponsored Project, which connects us to the NumFOCUS community and provides visibility and additional funding.', body_html='<ul><li>As a fiscally sponsored project, OpenMBEE receives financial administration, operational and legal support.</li><li><a href="https://numfocus.org/donate-to-openmbee" target="_blank" rel="noopener">Donate to OpenMBEE</a></li></ul>\n    <p class="links"><a href="https://numfocus.org/" target="_blank" rel="noopener">numfocus.org &rarr;</a> <a href="numfocus.html">OpenMBEE as a NumFOCUS project &rarr;</a></p>', heading_level=3)}
+  {organization_card('NumFOCUS', 'Fiscal Sponsor', description='NumFOCUS is the nonprofit open source foundation that sponsors OpenMBEE. Since 2020 OpenMBEE has been an official NumFOCUS Sponsored Project, which connects us to the NumFOCUS community and provides visibility and additional funding.', body_html='<ul><li>As a fiscally sponsored project, OpenMBEE receives financial administration, operational and legal support.</li><li><a href="https://numfocus.org/donate-to-openmbee" target="_blank" rel="noopener">Donate to OpenMBEE</a></li></ul>\n    <p class="links"><a href="https://numfocus.org/" target="_blank" rel="noopener">numfocus.org &rarr;</a> <a href="numfocus.html">OpenMBEE as a NumFOCUS project &rarr;</a></p>', heading_level=3)}
   {organization_card('OMG', 'A key standard we follow', website='https://www.omg.org/', link_text='omg.org', description='The Object Management Group develops the SysML v2 and KerML standards, and the SysML v2 API Services Specification, that OpenMBEE’s OpenSysML and Flexo MMS follow. OMG is among the key standards bodies we build on.', heading_level=3)}
 </div>
 
 <h2>Sponsors, contributors and research partners</h2>
 <p>OpenMBEE is a community of engineering practitioners and software developers. Industry, research and academic organizations are welcome to take part.</p>
-<h3>Industry sponsors</h3>
+<h3>Contributing sponsors</h3>
 <div class="sponsors">
-  {organization_card('Dynamical Systems Group', 'Industry sponsor', website='https://www.dynamicalsystemsgroup.com/', link_text='Visit Dynamical Systems Group', description='Industry sponsor of OpenMBEE.', heading_level=4, metadata=True)}
-  {organization_card('Planetary Utilities', 'Hosted services', website='https://planetaryutilities.com', link_text='Visit Planetary Utilities', description='Free hosted Flexo MMS and SysML v2 Web Modeler services for OpenMBEE members.', heading_level=4)}
+  {organization_card('Dynamical Systems Group', 'Contributing Sponsor', website='https://www.dynamicalsystemsgroup.com/', link_text='Visit Dynamical Systems Group', description='Contributes time and code to OpenMBEE.', heading_level=4, metadata=True)}
+  {organization_card('Planetary Utilities', 'Contributing Sponsor', website='https://planetaryutilities.com', link_text='Visit Planetary Utilities', description='Contributes time and code, and provides free hosted Flexo MMS and SysML v2 Web Modeler services for OpenMBEE members.', heading_level=4)}
 </div>
 <div class="duo">
   {panel('Industry contributors', '<p>Listings to come. To be listed, contact openmbee (at) openmbee.org.</p>', heading_level=3, featured=False)}
@@ -348,7 +350,7 @@ PAGES = {
 </div>
 <h2>Organization cards</h2>
 <div class="sponsors">
-  {organization_card('Dynamical Systems Group', 'Industry sponsor', website='https://www.dynamicalsystemsgroup.com/', link_text='Visit Dynamical Systems Group', description='Industry sponsor of OpenMBEE.', heading_level=3)}
+  {organization_card('Dynamical Systems Group', 'Contributing Sponsor', website='https://www.dynamicalsystemsgroup.com/', link_text='Visit Dynamical Systems Group', description='Contributes time and code to OpenMBEE.', heading_level=3)}
   {organization_card('Organization card pattern', 'Research partner', description='Use a relationship label, organization name, short description and descriptive link.', heading_level=3)}
 </div>
 <h2>Actions</h2>
@@ -391,15 +393,51 @@ PAGES = {
 """, "How to participate in OpenMBEE and OpenSysML: community channels, SysML developer resources and software developer resources.", wide=True),
 
     "sponsors.html": inner("Sponsors", f"""
-<p class="lead-dark">OpenMBEE is a <a href="numfocus.html">NumFOCUS Sponsored Project</a> that supports model-based engineering through community-developed software, standards-based infrastructure and reusable engineering methods.</p>
-<p>Commercial sponsors fund open source development, maintenance, documentation and community growth through sponsorship agreements, while the core project stays open and accessible. Thank you to the sponsors who help sustain OpenMBEE.</p>
+<div class="sponsors-page">
+<p class="lead-dark">Our sponsors support OpenMBEE through funding, hosting, fiscal stewardship, development time and code.</p>
+<p>Thank you to the organizations helping sustain our open source community.</p>
+
+<section class="sponsor-headline">
+<h2>Foundation sponsor</h2>
+{organization_card('Cognition', 'Headline / Program Sponsor', description='Our highest workshop sponsorship tier. Thank you to Cognition for supporting the 2027 OpenMBEE Workshop.', heading_level=3)}
+</section>
 <div class="sponsors">
-  {organization_card('Sensmetry / Syside', 'SysML v2 development licenses', website='https://sensmetry.com/syside/', link_text='Visit Syside', description='Provides SysML v2 development licenses to OpenMBEE members, on the condition that the resulting artifacts, such as code and models, are contributed to OpenMBEE under the Apache 2.0 license.', heading_level=2)}
-  {organization_card('Planetary Utilities', 'Hosted services', website='https://planetaryutilities.com', link_text='Visit Planetary Utilities', body_html='<p>Hosts free Flexo MMS and SysML v2 Web Modeler services on its infrastructure for OpenMBEE members. See the <a href="participate.html">Participate</a> page for the available resources.</p>', heading_level=2)}
+<section>
+<h2>Host sponsor</h2>
+{organization_card('Caltech CTME', 'Host Sponsor', heading_level=3)}
+</section>
+<section>
+<h2>Fiscal sponsor</h2>
+{organization_card('NumFOCUS', 'Fiscal Sponsor', description='Provides fiscal sponsorship, including financial administration, operational and legal support for OpenMBEE.', website='https://numfocus.org/', link_text='Visit NumFOCUS', heading_level=3, body_html='<p><a href="numfocus.html">About our fiscal sponsorship &rarr;</a></p>')}
+</section>
 </div>
-<h2>Become a sponsor</h2>
-<p>To discuss sponsoring OpenMBEE, contact openmbee (at) openmbee.org.</p>
-""", "OpenMBEE sponsors: Sensmetry/Syside and Planetary Utilities, who support the NumFOCUS-sponsored OpenMBEE project."),
+<section>
+<h2>Contributing sponsors</h2>
+<p>Recognizing the organizations that give their time and code to OpenMBEE.</p>
+<div class="sponsors">
+{organization_card('Planetary Utilities', 'Contributing Sponsor', description='Contributes time and code, and hosts free Flexo MMS and SysML v2 Web Modeler services for OpenMBEE members.', website='https://planetaryutilities.com', link_text='Visit Planetary Utilities', heading_level=3, body_html='<p>See the <a href="participate.html">Participate</a> page for available services.</p>')}
+{organization_card('Dynamical Systems Group', 'Contributing Sponsor', description='Contributes time and code to OpenMBEE.', website='https://www.dynamicalsystemsgroup.com/', link_text='Visit Dynamical Systems Group', heading_level=3)}
+</div>
+</section>
+<section>
+<h2>License sponsor</h2>
+{organization_card('Sensmetry / Syside', 'License Sponsor', website='https://sensmetry.com/syside/', link_text='Visit Syside', description='Provides SysML v2 development licenses to OpenMBEE members, on the condition that the resulting artifacts, such as code and models, are contributed to OpenMBEE under the Apache 2.0 license.', heading_level=3)}
+</section>
+<section>
+<h2>Sponsor the 2027 workshop</h2>
+<p>February 3&ndash;5, 2027 &middot; Caltech, Pasadena, California. The workshop centers on SysML v2 as a capability for Open Source Systems Engineering.</p>
+<div class="resources">
+{panel('Foundation · $10,000', '<p>Program sponsorship with prominent logo placement across web, social, email and pre-event communications. Printed signage and table and swag opportunities on Thursday and Friday.</p><p>Recognition at Wednesday&rsquo;s reception and the start of Thursday and Friday. Only Foundation sponsors receive reception recognition.</p>', featured=True)}
+{panel('Steward · $7,500', '<p>Lunch sponsorship with second-tier logo placement, signage near lunch and verbal recognition at lunch. Table and swag opportunities on Thursday and Friday.</p>')}
+{panel('Champion · $5,000', '<p>Breakfast sponsorship with second-tier logo placement, signage near breakfast and verbal recognition at breakfast. No table or swag benefits.</p>')}
+{panel('Advocate · $2,500', '<p>All-day coffee break sponsorship with second-tier logo placement, signage near coffee and verbal recognition at coffee breaks. No table or swag benefits.</p>')}
+</div>
+<h3>Become a Friend &middot; $500 and over</h3>
+<p>Gifts of $500 or more earn Donor status with third-tier logo placement on our website. No print, verbal or table benefits.</p>
+<p>For workshop sponsorship opportunities and custom partnerships, email <a href="mailto:events@openmbee.org">events@openmbee.org</a>.</p>
+</section>
+</div>
+""", "OpenMBEE sponsors: Cognition, Caltech CTME, NumFOCUS, Planetary Utilities, Dynamical Systems Group and Sensmetry/Syside.", wide=True),
 
     "code-of-conduct.html": inner("Code of Conduct", """
 <p>OpenMBEE participants and leadership both fully support a culture of professional courteous treatment and respect.</p>
@@ -425,6 +463,55 @@ PAGES = {
 
     "licenses.html": inner("Licenses", LICENSES_HTML, "OpenMBEE license standard: Apache 2.0 for code, CC BY 4.0 for media and content, with recommended marking.", wide=True),
 }
+
+# Awards content uses the shared inner-page template and components.
+PAGES["awards.html"] = inner("Awards", f"""
+<p class="lead-dark">The OpenMBEE awards recognize the people who build and sustain our open source community for INCOSE and other systems engineering communities, and for NumFOCUS and other Python communities engaged in systems engineering.</p>
+<h2>Community recognition</h2>
+<h3>OpenMBEE Fellow</h3>
+<p>The community&rsquo;s highest recognition, for sustained and significant contributions to OpenMBEE and its mission. Fellow is a lifelong designation: once named, a Fellow keeps the title. Fellows are recognized in the independent <a href="fellows.html">OpenMBEE Fellows directory</a>.</p>
+<h3>OpenMBEE Pioneer</h3>
+<p>Recognizes people who opened new ground for OpenMBEE, whether through a foundational contribution, a new capability, or a new way of applying open source to digital engineering.</p>
+<h3>OpenMBEE Outstanding Contributor</h3>
+<p>Recognizes exceptional contributions to the community, such as code, MDKs, documentation, community support, workshops and applications of OpenMBEE.</p>
+<h2>How to nominate</h2>
+<p>Nomination details, including who may nominate, how to submit and the deadline, will be posted here. Questions can go to openmbee (at) openmbee.org.</p>
+<h2>Selection and recognition</h2>
+<p>Awards are presented in person at the OpenMBEE workshop. Follow the recipient pages below for announcements and the awards archive.</p>
+<h2>Recipients</h2>
+<div class="resources">
+{resource_card('2027 awardees', 'Recipients are pending announcement.', 'awards-2027.html', 'View 2027 awardees')}
+{resource_card('Past awardees', 'An archive of previous years is being prepared.', 'awards-history.html', 'View past awardees')}
+{resource_card('OpenMBEE Fellows', 'A lifelong designation, recognized independently of annual awards.', 'fellows.html', 'View Fellows')}
+</div>
+""", "OpenMBEE awards: Fellows, Pioneers and Outstanding Contributors.")
+
+PAGES["awards-2027.html"] = inner("2027 Awardees", """
+<p class="lead-dark">The 2027 OpenMBEE awardees will be announced here.</p>
+<h2>OpenMBEE Pioneer</h2>
+<p>To be announced.</p>
+<h2>OpenMBEE Outstanding Contributor</h2>
+<p>To be announced.</p>
+<h2>OpenMBEE Fellows</h2>
+<p>Fellow is a lifelong designation. Fellow announcements and the permanent directory will appear on the independent <a href="fellows.html">OpenMBEE Fellows page</a>.</p>
+<p class="links"><a href="awards.html">About the awards</a> &middot; <a href="awards-history.html">Past awardees</a></p>
+""", "2027 OpenMBEE awardees: recipients to be announced.")
+
+PAGES["awards-history.html"] = inner("Past Awardees", """
+<p class="lead-dark">This page will recognize OpenMBEE Pioneer and Outstanding Contributor recipients from previous years.</p>
+<h2>Awards archive</h2>
+<p>Past awardee records are being prepared and will be added here by year.</p>
+<p>For the permanent directory of lifelong Fellows, visit <a href="fellows.html">OpenMBEE Fellows</a>.</p>
+<p class="links"><a href="awards.html">About the awards</a> &middot; <a href="awards-2027.html">2027 awardees</a></p>
+""", "OpenMBEE past awardees: an archive of recipients by year is being prepared.")
+
+PAGES["fellows.html"] = inner("OpenMBEE Fellows", """
+<p class="lead-dark">OpenMBEE Fellow is the community&rsquo;s highest recognition, honoring sustained and significant contributions to OpenMBEE and its mission.</p>
+<p>Fellow is a lifelong designation. Once named, a Fellow keeps the title. This permanent directory is independent of the annual awards pages.</p>
+<h2>Fellows directory</h2>
+<p>Fellows will be listed here as they are announced.</p>
+<p class="links"><a href="awards.html">About OpenMBEE recognition</a> &middot; <a href="awards-2027.html">2027 awardees</a> &middot; <a href="awards-history.html">Past awardees</a></p>
+""", "OpenMBEE Fellows: lifelong recognition for sustained and significant contributions.")
 
 PAGES["index.html"] = page("Home", HOME,
     "OpenMBEE: an open source model hub (MMS), tool integrations (MDKs) and an open SysML v2 implementation (OpenSysML) for digital engineering.", "home")

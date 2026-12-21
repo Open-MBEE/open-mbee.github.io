@@ -403,3 +403,10 @@ nav a,nav button{white-space:nowrap}
 .prose .panel > :last-child{margin-bottom:0}
 :focus-visible{outline:3px solid var(--accent-ink);outline-offset:4px}
 .site-header :focus-visible,.site-footer :focus-visible,.dark-band :focus-visible{outline-color:var(--brand-light)}
+
+/* Sponsor roles and contribution tiers. */
+.sponsors-page > section{margin:var(--space-12) 0}
+.sponsors-page .sponsors > section{min-width:0}
+.sponsors-page .partner h3{font-size:1.6rem;margin:.3em 0 .4em}
+.sponsors-page .sponsor-headline .partner{border-left-color:var(--accent);background:var(--alt);padding:var(--space-10)}
+.sponsors-page .sponsor-headline .partner h3{font-size:clamp(2rem,5vw,3rem)}

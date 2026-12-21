@@ -1,0 +1,25 @@
+name: Branch policy
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, edited]
+permissions:
+  contents: read
+jobs:
+  branch-policy:
+    name: branch-policy
+    runs-on: ubuntu-latest
+    steps:
+      # Runs trusted base-branch code only. Never check out or execute PR code here.
+      - name: Require releases from the repository develop branch
+        env:
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          BASE_REPO: ${{ github.repository }}
+        run: |
+          if [ "$BASE_REF" = main ] || [ "$BASE_REF" = master ]; then
+            if [ "$HEAD_REF" != develop ] || [ "$HEAD_REPO" != "$BASE_REPO" ]; then
+              echo 'Release PRs must come from develop in this repository.' >&2
+              exit 1
+            fi
+          fi

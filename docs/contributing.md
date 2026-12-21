@@ -1,5 +1,7 @@
 # Editing the website
 
+For branch targets, reviews and release policy, see [CONTRIBUTING.md](../CONTRIBUTING.md).
+
 Use Python 3.12 or newer. No package installation is needed.
 
 ```sh
